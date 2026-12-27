@@ -1,0 +1,667 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools}
+\usepackage[expansion=false]{microtype}
+\usepackage[letterpaper,textwidth=6.11in,textheight=8.93in,headheight=14pt,headsep=16pt,centering]{geometry}
+\usepackage{xcolor}
+\definecolor{linkblue}{RGB}{20,62,101}
+\usepackage[unicode,colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue]{hyperref}
+\hypersetup{pdftitle={Fluctuation, fixation and clustering in the one-dimensional Axelrod model},
+ pdfauthor={Zhouding Liu},pdfsubject={Interacting particle systems},
+ pdfkeywords={Axelrod model, clustering, fixation, voter model, blockades}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\tv}{\mathrm{TV}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\textup{doi:}\nolinkurl{#1}}}
+\allowdisplaybreaks[1]
+\raggedbottom
+\setlength{\emergencystretch}{1em}
+
+\title[Fluctuation and fixation in the Axelrod model]{Fluctuation, fixation and clustering\\ in the one-dimensional Axelrod model}
+\author{Zhouding Liu}
+\date{December 28, 2026}
+\thanks{Preliminary Research Draft --- Version 1.0}
+\subjclass[2020]{Primary 60K35}
+\keywords{Axelrod model, interacting particle systems, clustering, fixation, voter model}
+
+\begin{document}
+\begin{abstract}
+We prove the fluctuation and fixation conjecture of Lanchier and
+Scarlatos for the one-dimensional Axelrod model. With $F\ge2$ features,
+$q\ge2$ traits per feature and uniform product initial law, exactly
+one of two alternatives holds. Either the system clusters and every feature
+at every site changes infinitely often, or the system fixates with a
+positive density of permanent blockades. The density equals the survival
+probability of a single ancestral label when copying is extended to
+agreements. In the clustering regime every finite interval spends
+arbitrarily long periods in each prescribed culture. We also couple the
+features to independent voter models on a deterministic clock. This gives
+a quantitative upper bound on the limiting blockade density that tends
+to zero when the number of features grows faster than the cube of the
+number of traits.
+\end{abstract}
+\maketitle
+
+\section{Introduction and results}\label{sec:intro}
+
+Two neighbors may come to agree with probability tending to one even
+though neither ever settles on a final opinion. In the one-dimensional
+Axelrod model, Lanchier and Scarlatos \cite[\S 1, following (3)]{LS13}
+conjectured that infinite fluctuation forces clustering and that fixation
+rules out clustering, for independent uniform initial opinions. We prove
+both assertions and show that the alternatives exhaust the possible
+behavior. A single probability distinguishes them.
+
+\subsection*{Model}
+Fix integers $F,q\ge2$. Each site $x\in\Z$ has a culture
+$\eta_t(x)\in\{1,\ldots,q\}^F$ at time $t$. Write $\eta_t(x,i)$ for
+its $i$th coordinate. For the edge $e_x=\{x,x+1\}$ put
+\[
+ n_t(x)=\sum_{i=1}^F \ind\{\eta_t(x,i)\ne\eta_t(x+1,i)\}.
+\]
+When $n_t(x)=k$ with $0<k<F$, the edge is \emph{active}.
+At rate $(F-k)/F$ a uniformly chosen endpoint copies the other endpoint
+on a uniformly chosen feature on which they differ. An edge with $k=0$
+or $k=F$ allows no cultural change across it. The latter edge is a
+\emph{blockade}. It can reopen when one of its endpoints copies a
+different neighbor. These are the nearest-neighbor rules of
+\cite{A97,LS13}. We write $\pi_0$ for the law making all features at
+all sites independent and uniform on $\{1,\ldots,q\}$.
+
+The system \emph{clusters} if
+$\PP(\eta_t(x)\ne\eta_t(y))\to0$ for every fixed $x,y$.
+Since $F$ is finite, this is equivalent to agreement in probability
+on each feature. It \emph{fluctuates} if almost surely every site
+changes its opinion on every feature infinitely often. It \emph{fixates}
+if almost surely every site changes culture only finitely often. These
+last two definitions by themselves leave room for partial fixation.
+
+\begin{theorem}[Dichotomy]\label{thm:main}
+Start the model from $\pi_0$. Define the set of permanent blockades by
+\[
+ \cB=\{x\in\Z:\ n_t(x)=F\text{ for all sufficiently large }t\},
+ \qquad b=b(F,q)=\PP(0\in\cB).
+\]
+Each edge changes its blockade status only finitely often almost surely.
+Moreover,
+\begin{equation}\label{eq:limits}
+ \lim_{t\to\infty}\PP(\eta_t(0)\ne\eta_t(1))
+ =\lim_{t\to\infty}\PP(n_t(0)=F)
+ =\lim_{t\to\infty}\frac{\E n_t(0)}{F}=b.
+\end{equation}
+Exactly one of the following occurs.
+\begin{itemize}
+\item If $b=0$, the system clusters and fluctuates. Almost surely,
+for every finite interval $J\subset\Z$, every culture $v$ and every
+integer $h\ge1$, there are arbitrarily large integers $m$ such that
+\[
+ \eta_t(x)=v\qquad(x\in J,\ m\le t\le m+h).
+\]
+\item If $b>0$, the system fixates and fails to cluster. Almost surely
+$\cB$ has density $b$ in both directions, and the intervals between
+successive permanent blockades are precisely the maximal domains
+of constant final culture.
+\end{itemize}
+\end{theorem}
+
+A separate question asks which parameters give $b=0$. Simulations and
+a mean-field analysis by Vilone, Vespignani and Castellano \cite{VVC02}
+led to the prediction of clustering for $F>q$. Lanchier \cite{L12}
+proved clustering for $F=q=2$. Lanchier and Schweinsberg \cite{LS12}
+proved it for all $F\ge2$ with $q=2$. Lanchier and Scarlatos
+\cite[Theorems 1 and 2]{LS13} proved fixation and failure of clustering
+when $q(1-1/q)^F>F(1-1/q)$ or when $F=2$ and $q\ge3$.
+Lanchier and Moisson \cite{LM16} treated two features with different
+numbers of possible opinions. Theorem~\ref{thm:main} identifies the
+alternatives throughout the parameter plane. The theorem does not decide whether $b(F,q)=0$
+for every fixed $F>q\ge3$.
+
+\begin{theorem}[Many features]\label{thm:many}
+There is an absolute constant $C$ such that
+\begin{equation}\label{eq:mainrate}
+ b(F,q)\le \frac{C}{\sqrt{1+\log_+(F/q^3)}},
+ \qquad \log_+ r=\max\{0,\log r\}.
+\end{equation}
+In particular, $b(F,q)\to0$ whenever $F/q^3\to\infty$.
+\end{theorem}
+
+The order of limits in this result matters. We first take $t\to\infty$
+for each finite pair $(F,q)$ in \eqref{eq:limits}, and then let
+the parameters vary. Work on the
+limit of many features on complete graphs \cite{PB20} concerns a different
+spatial setting. Here a coupling on the line gives convergence on bounded
+time intervals to independent voter models after a change of time
+(Proposition~\ref{prop:coupling}). Monotonicity of the expected number of
+disagreements transfers the estimate to infinite time.
+
+\subsection*{Idea of the proof}
+A feature may be copied without changing its value. We record such copies
+by letting an ancestral label pass between two sites even when they agree
+on that feature. We choose the rates so that every edge that is not a
+blockade can transmit every label. The descendants of a surviving label eventually
+occupy a fixed finite interval. Both ends must then be permanent
+blockades. Counting the right endpoints gives an exact identity between
+survival and blockade density. This extends the descendant martingale
+argument for active paths in \cite[proof of Lemma~4]{LS13}. The
+extra copies are what allow a conclusion about \emph{all} features
+from a surviving family on just one feature.
+
+\section{Blockades and ancestral intervals}\label{sec:ancestry}
+
+In this section the initial law need only be invariant under spatial
+translations. All statements about densities refer to a fixed edge.
+Ergodicity will enter in Section~\ref{sec:dichotomy}.
+
+\subsection{A bound on changes of blockade status}
+Call a disagreement across $e_x$ on feature $i$ a particle at $(x,i)$.
+We use the representation of \cite{LS12,LS13}. A genuine copy removes a
+particle from the edge across which the copy is made. The only other
+edge affected is the one on the opposite side of the receiving site.
+Call this second edge the destination. If the destination was empty on
+feature $i$, it gains a particle. Otherwise a \emph{collision} takes
+place and the destination either keeps its particle or loses it.
+In the latter case we call the collision an annihilation.
+
+\begin{lemma}\label{lem:loss}
+Let $C_x(t)$ count collisions at destination $e_x$ up to time $t$ and
+$K_x(t)$ count the annihilations among them. For $\rho(t)=\E n_t(0)$,
+\begin{equation}\label{eq:loss}
+ \rho(t)+\E C_0(t)+\E K_0(t)=\rho(0).
+\end{equation}
+In particular $\rho$ is nonincreasing. The expected number of switches of
+the blockade indicator at any one edge over all time is at most
+$1+2\rho(0)$.
+\end{lemma}
+
+\begin{proof}
+Count a departure of one particle at the source and a provisional
+arrival of one at the destination. At a collision subtract one from the
+provisional count, and subtract one more at an annihilation. This is
+an exact identity for each update. By translation invariance, the mean
+number of provisional arrivals at $e_0$ equals the mean number of
+departures from $e_0$, separately for each direction of motion.
+All counts have finite expectation on bounded time intervals because
+the local rates are bounded. This proves \eqref{eq:loss}.
+
+A blockade cannot send out a particle. For it to break there must be
+an annihilation at that edge. The number of formations exceeds the
+number of breaks by at most one. Thus the total number of switches at
+$e_0$ is bounded by $1+2K_0(\infty)$. Apply monotone convergence in
+\eqref{eq:loss}.
+\end{proof}
+
+In particular, on an event of probability one, every edge is eventually
+either always blocked or always unblocked. On an unblocked edge the
+number of disagreements may still vary. The proof uses no independence
+assumption about the outcomes of collisions.
+
+\subsection{Copying on agreements}
+Use independent rate-one Poisson processes with independent uniform
+marks on $[0,1]$, one for each oriented nearest-neighbor edge and
+feature. At an event, with $k$ disagreements on the underlying edge
+immediately before the event, accept the arrow if its mark is at most
+\begin{equation}\label{eq:rates}
+ c(k)=
+ \begin{cases}
+  1 & k=0,\\[2pt]
+  (F-k)/(2Fk) & 1\le k\le F.
+ \end{cases}
+\end{equation}
+The receiving site copies the indicated feature, including when the
+two values already agree. For $0<k<F$ there are $2k$ possible genuine
+copies, so their total rate is $(F-k)/F$. Thus this construction preserves
+the law of the culture process. Bounded local rates and nearest-neighbor
+dependence give the usual graphical construction on the line
+\cite{H72}.
+
+For feature $i$ let the initial label of $x$ be $A^i_0(x)=x$.
+At every accepted $i$-arrow the receiver also copies the sender's label.
+Consequently
+\begin{equation}\label{eq:label}
+ \eta_t(x,i)=\eta_0(A_t^i(x),i).
+\end{equation}
+The labels are nondecreasing in $x$ because a site copies a nearest
+neighbor. For an initial label $z$ write
+\[
+ D_t^i(z)=\{x:A_t^i(x)=z\},\qquad M_t^i(z)=|D_t^i(z)|.
+\]
+Each nonempty family is an interval, and an extinct label cannot return.
+
+\begin{lemma}\label{lem:family}
+For each $i,z$, the process $M_t^i(z)$ is a nonnegative martingale of
+mean one. Almost surely $D_t^i(z)$ is eventually a fixed finite interval
+$D_\infty^i(z)$, possibly empty. If $D_\infty^i(z)=[l,r]\cap\Z$ is
+nonempty, then $l-1,r\in\cB$.
+\end{lemma}
+
+\begin{proof}
+As long as the family is nonempty and finite it has two boundary
+edges. At either boundary the two possible arrows on feature $i$ increase
+and decrease its size by one at equal rates. Their combined rate over both
+boundaries is at most four. Localizing at a large size gives zero drift,
+and the uniform bound on the jump rate rules out explosion and bounds the
+expected number of jumps up to time $t$ by $4t$. This gives a true
+martingale by removing the localization. For the related argument using only genuine
+copies, see \cite[proof of Lemma~4]{LS13}.
+
+The martingale converges almost surely to a finite limit. Since it is
+integer valued, its size is eventually constant. A change of membership
+would change that size, as only one site updates at a time. The family
+therefore stabilizes as a set.
+
+For $k<F$ the rate in \eqref{eq:rates} is at least $1/(2F(F-1))$.
+On every oriented edge and every feature there are almost surely
+arbitrarily late proposals with marks below this bound. If a boundary
+edge of a surviving interval were eventually unblocked, such an arrow
+would change the interval. Lemma~\ref{lem:loss} leaves only the possibility
+that the boundary edge is eventually blocked. The argument holds
+simultaneously for all labels and edges by countability.
+\end{proof}
+
+\subsection{Counting right endpoints}
+The next identity turns the pathwise statement into a density estimate.
+It also yields extinction in probability of the active particles for
+general $q$, extending the two-state calculation of
+\cite[Lemmas 6 and 7]{LS12}.
+
+\begin{proposition}\label{prop:density}
+For any translation-invariant initial law, put $b=\PP(0\in\cB)$.
+For every feature $i$,
+\begin{equation}\label{eq:survival}
+ \PP(A_t^i(0)\ne A_t^i(1))
+ =\PP(M_t^i(0)>0)\ \downarrow\
+ \PP(D_\infty^i(0)\ne\varnothing)=b.
+\end{equation}
+In particular \eqref{eq:limits} holds and $\PP(0<n_t(0)<F)\to0$.
+\end{proposition}
+
+\begin{proof}
+A label with a nonempty family sends one unit of mass from its original
+site to the rightmost member of the family. For $t$ finite or infinite
+let $T_t(z,x)$ be the indicator that $D_t^i(z)$ is nonempty and has
+right endpoint $x$. Translation covariance and Tonelli's theorem give
+\begin{equation}\label{eq:mass}
+ \PP(D_t^i(0)\ne\varnothing)
+ =\sum_x \E T_t(0,x)=\sum_z \E T_t(z,0).
+\end{equation}
+At finite time the sum on the right is the probability of a label change
+between $0$ and $1$. At infinite time there is at most one surviving
+interval with right endpoint $0$, and its presence forces $0\in\cB$ by
+Lemma~\ref{lem:family}. Thus the survival probability is at most $b$.
+For the reverse bound observe that
+\begin{equation}\label{eq:squeeze}
+ \PP(n_t(0)=F)
+ \ \le\ \PP(\eta_t(0,i)\ne\eta_t(1,i))
+ \ \le\ \PP(A_t^i(0)\ne A_t^i(1)).
+\end{equation}
+The left side tends to $b$ by Lemma~\ref{lem:loss}. On the right, the
+finite-time survival events decrease to survival forever. This proves
+\eqref{eq:survival}. Summing \eqref{eq:squeeze} over $i$ yields
+$\rho(t)\to Fb$. In particular
+\[
+ \PP(0<n_t(0)<F)\le \rho(t)-F\PP(n_t(0)=F)\longrightarrow0,
+\]
+which gives the remaining limit in \eqref{eq:limits}.
+\end{proof}
+
+\section{The two alternatives}\label{sec:dichotomy}
+
+Assume the initial law is spatially ergodic. The graphical marks,
+grouped by edge, form an independent Bernoulli shift. The joint shift
+is ergodic because the product of a mixing shift with an ergodic one is
+ergodic. Under $\pi_0$ the joint shift is itself Bernoulli. Thus every
+translation-invariant event of the entire trajectory has probability
+zero or one.
+
+\begin{lemma}\label{lem:recurrence}
+Suppose $b=0$. Let $G$ be a set of cultures such that
+$\liminf_{m\to\infty}\PP(\eta_m(0)\in G)>0$ along the integers.
+For each finite interval $J$ and integer $h\ge1$, almost surely there
+are arbitrarily large integers $m$ for which every site of $J$ has the
+same culture in $G$ throughout $[m,m+h]$.
+\end{lemma}
+
+\begin{proof}
+Let $E_m(J)$ denote the event in the statement at time $m$. By
+\eqref{eq:limits}, the probability that any given finite interval
+is monochromatic at time $m$ tends to one, by a union bound over
+its edges. The probability of any cultural change in
+$J$ during $[m,m+h]$ is bounded by
+\[
+ (|J|+1)\int_m^{m+h}\PP(0<n_s(0)<F)\,ds=o(1).
+\]
+Indeed, each edge incident to $J$ produces genuine copies at rate at
+most one when active and at rate zero otherwise.
+Applying these bounds to the interval spanned by $J$ and $0$ shows
+that
+\[
+ \liminf_{m\to\infty}\PP(E_m(J))
+ \ge \delta,\qquad
+ \delta=\liminf_{m\to\infty}\PP(\eta_m(0)\in G)>0.
+\]
+
+Call a translate of $J$ bad if it has only finitely many successful
+integers $m$. The existence of a bad translate is translation invariant.
+If it had probability one, some finite collection of translates would
+contain a bad translate with probability greater than $1-\delta/2$.
+Let $I$ be the smallest interval containing them. On this event $E_m(I)$ eventually
+fails, since success on $I$ implies success on each of the translates.
+It follows that $\limsup_m\PP(E_m(I))\le\delta/2$, contradicting the
+same lower bound for $I$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The assertions about blockade indicators and limits follow from
+Lemma~\ref{lem:loss} and Proposition~\ref{prop:density}. If $b=0$,
+the union bound along the path from $x$ to $y$ gives clustering.
+Under $\pi_0$ the dynamics and the initial law are invariant under
+separate permutations of the traits on each feature. Thus every
+culture has probability $q^{-F}$ at a given site at every deterministic
+time. Apply Lemma~\ref{lem:recurrence} to each singleton culture and
+take a countable intersection over intervals and durations. In particular
+every site visits every culture at arbitrarily late times, which proves
+fluctuation.
+
+If $b>0$, the spatial ergodic theorem gives density $b$ for $\cB$ in
+each direction. Almost surely each site lies in a finite interval
+between consecutive permanent blockades. After both bounding edges
+are permanently blocked, no label can enter the interval. For each
+feature only finitely many labels are present there at that time.
+All their families eventually stabilize by Lemma~\ref{lem:family}.
+Equation~\eqref{eq:label} now gives fixation. An internal change of
+final label would force another permanent blockade by the same lemma.
+Thus the interval has a common final culture, while cultures on opposite
+sides of a permanent blockade differ on every feature. This argument
+uses simultaneous pathwise statements and requires no conditioning of
+the graphical marks on future blockade events. Finally \eqref{eq:limits}
+excludes clustering.
+\end{proof}
+
+\begin{corollary}\label{cor:ergodic}
+For any spatially ergodic initial law with a nondegenerate marginal on
+each feature, clustering and fluctuation are equivalent to $b=0$,
+and fixation is equivalent to $b>0$. For a fixed feature $i$ the
+martingale $M_t^i(0)$ is uniformly integrable exactly in the fixation
+case. In that case
+\[
+ \E\bigl[\,|D_\infty^i(0)|\mid D_\infty^i(0)\ne\varnothing\,\bigr]=1/b.
+\]
+\end{corollary}
+
+\begin{proof}
+For a trait $a$, let $f_x=\ind\{\eta(x,i)=a\}$. The two directions
+across an edge have equal rates, so its contribution to the drift of
+$f_x+f_{x+1}$ is zero. Translation invariance then gives zero mean
+drift at a fixed site. Each feature marginal is therefore conserved.
+When $b=0$, apply Lemma~\ref{lem:recurrence} to the cultures displaying
+each trait of positive marginal probability on feature $i$. This
+gives fluctuation. The proof for $b>0$ is unchanged.
+
+If $b=0$, \eqref{eq:survival} gives a zero terminal family size almost
+surely. If $b>0$, each site belongs to exactly one surviving family on
+feature $i$, by the trapping argument above. Sending unit mass from
+each label to \emph{each} of its final descendants in \eqref{eq:mass}
+gives $\E|D_\infty^i(0)|=1$ in this case. The assertions follow from
+\eqref{eq:survival} and the equality-of-means criterion for a nonnegative
+martingale.
+\end{proof}
+
+\section{Comparison with independent voter models}\label{sec:many}
+
+We return to $\pi_0$. The number of agreements across an edge determines
+the speed of copying on all features. We compare this speed with a
+deterministic one obtained from the disagreement probability in a
+single voter model.
+
+\subsection{The clock}
+Use voter dynamics on $\Z$ with copying rate one on each oriented
+nearest-neighbor edge and independent uniform initial traits. Let $p(s)$
+be the probability that two independent walks with rate one to each
+neighbor, started at $0,1$, have not met by time $s$. Following the
+voter arrows backwards \cite{HL75}, the two ancestral walks move
+independently until they meet and thereafter coincide. Hence the
+disagreement probability and the change of time are given by
+\begin{equation}\label{eq:clock}
+ a(s)=(1-1/q)p(s),\qquad
+ \theta(s)=\int_0^s\frac{2a(u)}{1-a(u)}\,du.
+\end{equation}
+We compare $X_s=\eta_{F\theta(s)}$ with a vector $Y_s$ of $F$
+independent voter processes at time $s$. The choice of $\theta$ makes
+the two copying rates coincide when the fraction of disagreements
+in $X_s$ equals $a(s)$.
+
+\begin{lemma}\label{lem:walk}
+There are absolute constants $c_1,c_2>0$ such that
+\begin{equation}\label{eq:walk}
+ \frac{c_1}{\sqrt{1+s}}\le p(s)\le\frac{c_2}{\sqrt{1+s}},
+ \qquad
+ 1-p(s)\ge \tfrac12(1-e^{-4s}).
+\end{equation}
+In particular $\theta$ is strictly increasing onto $[0,\infty)$.
+\end{lemma}
+
+\begin{proof}
+The difference walk starts at one and jumps at rate two in each
+direction. Write $K_s(j)$ for the transition kernel of this walk from
+zero to $j$ in the absence of killing. Reflection at the first visit
+to zero gives
+\[
+ p(s)=\sum_{j\ge1}\bigl(K_s(j-1)-K_s(j+1)\bigr)=K_s(0)+K_s(1).
+\]
+Fourier inversion gives
+\[
+ K_s(j)=\frac{1}{2\pi}\int_{-\pi}^{\pi}
+    e^{-4s(1-\cos u)}\cos(ju)\,du.
+\]
+Use $1-\cos u\ge 2u^2/\pi^2$ for the upper bound and restrict the
+integral for $K_s(0)$ to $|u|\le(1+s)^{-1/2}$ for the lower bound.
+The last inequality in \eqref{eq:walk} counts a first jump to zero
+by time $s$. Finally $0<a(s)<1$ and the lower bound implies
+$\int_0^\infty a(u)\,du=\infty$.
+\end{proof}
+
+\subsection{A coupling on the line}
+For a finite set of sites $J$ and feature set $I\subseteq\{1,\ldots,F\}$,
+let $X^{J,I}_{[0,S]}$ denote the corresponding restricted path, and use
+the same convention for $Y$. We use total variation distance in the
+supremum-over-events convention.
+
+\begin{proposition}\label{prop:coupling}
+There is a coupling starting from $X_0=Y_0$ for which, at every $s\ge0$,
+\begin{equation}\label{eq:coupling}
+ D(s):=\E\left[\frac1F\sum_{i=1}^F
+ \ind\{X_s(0,i)\ne Y_s(0,i)\}\right]
+ \le B(s):=\frac43 e^{8s}\sqrt{\frac{q^3}{F}}.
+\end{equation}
+For any $S\ge0$ the same construction gives
+\begin{equation}\label{eq:tv}
+ d_{\tv}\bigl(\mathcal L(X^{J,I}_{[0,S]}),
+              \mathcal L(Y^{J,I}_{[0,S]})\bigr)
+ \le |J|\,|I|\,(1+2S)B(S).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Fix an edge $\{x,y\}$, and write $z,w$ for the fractions of features
+that disagree across it in $X,Y$, respectively. Set $a=a(s)$.
+By \eqref{eq:clock} the rate for an oriented copy on a specified
+disagreeing feature of $X$ is
+\[
+ \lambda(z,s)=\frac{a(1-z)}{z(1-a)}\quad(z>0).
+\]
+Use the same rate on agreeing features and put $\lambda(0,s)=1$,
+since at $z=0$ all copies in $X$ leave the culture unchanged.
+The rate in $Y$ is one. Use simultaneous copies in the two systems
+at rate $\min\{\lambda,1\}$, copies in $X$ alone at rate $(\lambda-1)_+$
+and copies in $Y$ alone at rate $(1-\lambda)_+$, for each feature and
+orientation. This coupling is separate from the label construction
+of Section~\ref{sec:ancestry}.
+
+For fixed $F,q$ the rates are bounded, since $z>0$ implies $z\ge1/F$
+and $a/(1-a)\le q-1$. One can first take independent unit-rate voter
+arrows, share each with $X$ using an independent mark with acceptance
+probability $\min\{\lambda,1\}$, and use separate thinned proposals for
+the excess rate in $X$. Thus the voter layers are independent and both
+marginal dynamics are exact. The coupling is translation invariant and
+symmetric in the features.
+
+Let $d_x$ be the fraction of features on which $X_s(x)$ and $Y_s(x)$
+differ. Under a simultaneous copy on a given feature the receiver's
+mismatch indicator becomes the sender's. With $r=\min\{\lambda,1\}$,
+the two directions contribute $r(d_y-d_x)$ and $r(d_x-d_y)$ to the
+drift of $d_x+d_y$. Their sum is zero. Translation invariance therefore
+cancels their contribution to $D'(s)$, even when $\lambda$ depends on
+the whole edge configuration.
+
+For a specified orientation, the positive drift of the receiver's
+mismatch fraction from single-system copies is at most
+\[
+ R=(\lambda-1)_+z+(1-\lambda)_+w.
+\]
+Only a genuine change in that system can create a mismatch.
+We claim that
+\begin{equation}\label{eq:drift}
+ R\le \frac{|z-a|}{1-a}+|w-a|.
+\end{equation}
+At $z=0$ the left side vanishes. For $0<z\le a$ it equals
+$(a-z)/(1-a)$. For $z>a$ use $0\le1-\lambda\le1$ to get
+\[
+ (1-\lambda)w\le (1-\lambda)a+|w-a|
+ =\frac{a(z-a)}{z(1-a)}+|w-a|
+ \le\frac{z-a}{1-a}+|w-a|.
+\]
+In particular the estimate remains valid with just one disagreement.
+
+Since $Fw$ is binomial with parameters $F,a$, we have
+$\E|w-a|\le\sigma=\sqrt{a(1-a)/F}$. Also
+$|z-w|\le d_x+d_y$. There are two incoming edges at a site, so
+local boundedness of the rates and \eqref{eq:drift} give, almost everywhere,
+\begin{equation}\label{eq:diffeq}
+ D'\le 2\E R
+ \le\frac{4D}{1-a}+\frac{2(2-a)\sigma}{1-a}
+ \le\frac{4D}{1-a}+\frac4{\sqrt{F(1-a)}}.
+\end{equation}
+We retain the factor $\sqrt{1-a}$ in $\sigma$ to control the initial
+part of the clock when $q$ is large.
+
+Set $\alpha=(1+1/q)/2$ and $H(s)=\alpha e^{4s}-(1-\alpha)$.
+The first-jump estimate in \eqref{eq:walk} gives
+$1-a(s)\ge e^{-4s}H(s)$. As $H'=4\alpha e^{4s}$ and $\alpha\ge1/2$,
+\[
+ \frac{4}{1-a}\le 2\frac{H'}H,\qquad
+ \frac{4}{\sqrt{1-a}}\le 2\frac{H'}{\sqrt H}.
+\]
+Multiplying \eqref{eq:diffeq} by $H^{-2}$ and integrating, with
+$D(0)=0$ and $H(0)=1/q$, yields
+\begin{equation}\label{eq:envelope}
+ D(s)\le U(s):=\frac{4H(s)^2}{3\sqrt F}
+      \bigl(q^{3/2}-H(s)^{-3/2}\bigr)\le B(s),
+\end{equation}
+where $H(s)\le e^{4s}$ gives the last inequality.
+
+For the path estimate, count entries into mismatch for one site and
+feature. Their expected rate from single-system copies is at most
+$2\E R$ by feature symmetry. A simultaneous copy can create a
+mismatch only if the sender is mismatched, and its rate is at most
+one for each orientation. This adds at most $2D$. The bounds in
+\eqref{eq:diffeq} and $D\le U$ give
+\[
+ 2\E R\le 2H'U/H+2H'/\sqrt{FH}=U'.
+\]
+Thus the probability of any mismatch at that site and feature up
+to time $S$ is bounded by $U(S)+2\int_0^S D(u)\,du\le(1+2S)B(S)$.
+A union bound and the coupling inequality prove \eqref{eq:tv}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:many}]
+By \eqref{eq:loss} and \eqref{eq:limits}, $b\le\rho(t)/F$ for all
+finite $t$. Use the coupled edge fractions at $t=F\theta(s)$.
+Since $\E w=a(s)$ and $|z-w|\le d_0+d_1$ on $e_0$,
+\begin{equation}\label{eq:finite}
+ b(F,q)\le \E z\le (1-1/q)p(s)+\frac83 e^{8s}\sqrt{q^3/F}.
+\end{equation}
+For $r=F/q^3\ge1$, take $s=(\log r)/32$. The two terms on the
+right are bounded by $C_1/\sqrt{1+\log r}$ and $(8/3)r^{-1/4}$,
+respectively. When $r<1$ use $b\le1$. This proves \eqref{eq:mainrate}.
+\end{proof}
+
+\begin{corollary}\label{cor:window}
+Let $F/q^3\to\infty$ and let $J_{F,q}$ be intervals with
+$|J_{F,q}|=o(\sqrt{\log(F/q^3)})$. Then
+\[
+ \lim_{F/q^3\to\infty}\limsup_{t\to\infty}
+ \PP\bigl(\eta_t\text{ is nonconstant on }J_{F,q}\bigr)=0.
+\]
+\end{corollary}
+\begin{proof}
+For each fixed pair $(F,q)$ the inner limit superior is at most
+$(|J_{F,q}|-1)b(F,q)$ by a union bound and \eqref{eq:limits}.
+Apply Theorem~\ref{thm:many}.
+\end{proof}
+
+\begin{thebibliography}{99}
+
+\bibitem{A97}
+R. Axelrod,
+\emph{The dissemination of culture: A model with local convergence and global polarization},
+J. Conflict Resolut. \textbf{41} (1997), 203--226.
+\doi{10.1177/0022002797041002001}.
+
+\bibitem{H72}
+T. E. Harris,
+\emph{Nearest-neighbor Markov interaction processes on multidimensional lattices},
+Adv. Math. \textbf{9} (1972), 66--89.
+\doi{10.1016/0001-8708(72)90030-8}.
+
+\bibitem{HL75}
+R. A. Holley and T. M. Liggett,
+\emph{Ergodic theorems for weakly interacting infinite systems and the voter model},
+Ann. Probab. \textbf{3} (1975), 643--663.
+\doi{10.1214/aop/1176996306}.
+
+\bibitem{L12}
+N. Lanchier,
+\emph{The Axelrod model for the dissemination of culture revisited},
+Ann. Appl. Probab. \textbf{22} (2012), 860--880.
+\doi{10.1214/11-AAP790}.
+
+\bibitem{LM16}
+N. Lanchier and P.-H. Moisson,
+\emph{Fixation results for the two-feature Axelrod model with a variable number of opinions},
+J. Theoret. Probab. \textbf{29} (2016), 1554--1580.
+\doi{10.1007/s10959-015-0623-y}.
+
+\bibitem{LS13}
+N. Lanchier and S. Scarlatos,
+\emph{Fixation in the one-dimensional Axelrod model},
+Ann. Appl. Probab. \textbf{23} (2013), 2538--2559.
+\doi{10.1214/12-AAP910}.
+
+\bibitem{LS12}
+N. Lanchier and J. Schweinsberg,
+\emph{Consensus in the two-state Axelrod model},
+Stochastic Process. Appl. \textbf{122} (2012), 3701--3717.
+\doi{10.1016/j.spa.2012.06.010}.
+
+\bibitem{PB20}
+S. Pinto and P. Balenzuela,
+\emph{Erd\H{o}s--R\'enyi phase transition in the Axelrod model on complete graphs},
+Phys. Rev. E \textbf{101} (2020), 052319.
+\doi{10.1103/PhysRevE.101.052319}.
+
+\bibitem{VVC02}
+D. Vilone, A. Vespignani and C. Castellano,
+\emph{Ordering phase transition in the one-dimensional Axelrod model},
+Eur. Phys. J. B \textbf{30} (2002), 399--406.
+\doi{10.1140/epjb/e2002-00395-2}.
+
+\end{thebibliography}
+\end{document}
